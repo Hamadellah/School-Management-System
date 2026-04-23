@@ -4,4 +4,3 @@ try {
 } catch (\Throwable $th) {
     echo $th->getMessage();
 }
-hh
