@@ -28,7 +28,7 @@ function invalidemail($email){
     }
     return $result;
 }
-h
+
 function UserNameexiste($conn,$Fname,$email){
 $sql= "SELECT * FROM users WHERE Name=? OR email=?;";
 
