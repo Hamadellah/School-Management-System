@@ -9,7 +9,7 @@ function emptyInputSignup($Fname,$email,$Lname,$password){
     }
     return $result;
 }
-h
+
 function invaliduid($Fname){
     $result=0;
     if(!preg_match("/^[a-zA-Z0-9]*$/",$Fname)){
