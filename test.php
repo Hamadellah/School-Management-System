@@ -1,4 +1,5 @@
 <?php
+session_start();
 if (isset($_POST["signin"])) {
    $Fname=$_POST["first_name"];
    $Lname=$_POST["last_name"];
@@ -26,7 +27,10 @@ if(verfieremail($conn,$email) ) {
    header("Location:login.inc.php");
    exit();
 }
+
 if(createuser($conn,$Fname,$Lname,$email,$password)){
+   $_SESSION["Fname"] = $Fname;
+   $_SESSION["Lname"] = $Lname;
    header("Location:dashbord.php");
 }; 
 }elseif(isset($_POST["connection"])) {
@@ -35,6 +39,9 @@ if(createuser($conn,$Fname,$Lname,$email,$password)){
     require_once"function.php";
     login($conn,$email,$password);
     if(login($conn,$email,$password)){
+      $user=login($conn,$email,$password);
+      $_SESSION["Fname"] = $user["first_name"];
+      $_SESSION["Lname"] = $user["last_name"];
        header("Location:dashbord.php");
     }else{
       header("Location:login.Inc.php?err=pass&email");

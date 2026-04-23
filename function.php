@@ -37,7 +37,7 @@ try {
     $sql= "insert into users (first_name,last_name,email,password,role_id) value (?,?,?,?,?)";
     $stm= $conn->prepare($sql);
     $stm->execute([$Fname,$Lname,$email,$password,3]);
-    header("Location:dashbord.php");
+    return $stm;
 } catch (PDOException $e) {
     echo $e->getMessage();
 }
@@ -49,7 +49,7 @@ function login($conn,$email,$password){
     $smt->execute([$email,$password]);
     $user=$smt->fetch(PDO::FETCH_ASSOC);
     if($user){
-        return true;
+        return $user;
     }else{
         return false;
     }
